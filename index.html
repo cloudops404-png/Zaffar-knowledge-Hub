@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zaffar's IR Knowledge Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .gradient { background: linear-gradient(90deg,#4f46e5,#6366f1,#0ea5e9); }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans">
+
+  <!-- Header -->
+  <header class="gradient text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Zaffar's IR Knowledge Hub</h1>
+      <nav class="hidden md:flex gap-6">
+        <a href="#home" class="hover:underline">Home</a>
+        <a href="#concepts" class="hover:underline">Concepts</a>
+        <a href="#articles" class="hover:underline">Articles</a>
+        <a href="#contact" class="hover:underline">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="max-w-6xl mx-auto px-6 py-20 text-center">
+    <h2 class="text-4xl font-bold mb-4">Welcome to the World of International Relations 🌍</h2>
+    <p class="text-slate-300 mb-8">Curated by <b>Zaffar</b> — exploring diplomacy, global peace, and international cooperation.</p>
+    <a href="#concepts" class="px-6 py-3 rounded-full bg-slate-800 hover:bg-slate-700 font-semibold">Explore IR Concepts</a>
+  </section>
+
+  <!-- IR Concepts -->
+  <section id="concepts" class="max-w-6xl mx-auto px-6 py-12 border-t border-slate-800">
+    <h2 class="text-2xl font-bold mb-6">Key IR Concepts</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 bg-slate-800/40 rounded-xl">
+        <h3 class="font-semibold text-lg">Realism</h3>
+        <p class="text-slate-400 text-sm mt-2">A theory focusing on state power and national interest in an anarchic international system.</p>
+      </div>
+      <div class="p-6 bg-slate-800/40 rounded-xl">
+        <h3 class="font-semibold text-lg">Liberalism</h3>
+        <p class="text-slate-400 text-sm mt-2">Emphasizes cooperation, democracy, and international institutions for peace.</p>
+      </div>
+      <div class="p-6 bg-slate-800/40 rounded-xl">
+        <h3 class="font-semibold text-lg">Constructivism</h3>
+        <p class="text-slate-400 text-sm mt-2">Focuses on how ideas, culture, and identity shape international relations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Articles -->
+  <section id="articles" class="max-w-6xl mx-auto px-6 py-12 border-t border-slate-800">
+    <h2 class="text-2xl font-bold mb-6">Recent Articles by Zaffar</h2>
+    <div class="space-y-6">
+      <article class="p-6 bg-slate-800/30 rounded-xl">
+        <h3 class="font-semibold text-lg">The Role of Diplomacy in Global Peace</h3>
+        <p class="text-slate-400 text-sm mt-2">
+          Diplomacy is more than just negotiation — it’s the art of maintaining relationships among nations to prevent conflict and build mutual understanding.
+        </p>
+        <a href="#" class="text-indigo-400 hover:underline mt-2 block text-sm">Read More →</a>
+      </article>
+      <article class="p-6 bg-slate-800/30 rounded-xl">
+        <h3 class="font-semibold text-lg">Climate Change and International Cooperation</h3>
+        <p class="text-slate-400 text-sm mt-2">
+          Global warming requires collective action. This article explores how international agreements like the Paris Accord aim to achieve sustainability.
+        </p>
+        <a href="#" class="text-indigo-400 hover:underline mt-2 block text-sm">Read More →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="max-w-4xl mx-auto px-6 py-12 border-t border-slate-800 text-center">
+    <h2 class="text-2xl font-bold mb-4">Get in Touch</h2>
+    <p class="text-slate-300 mb-6">Have a question or want to collaborate on research? Reach out below 👇</p>
+    <form class="grid gap-4 max-w-md mx-auto" onsubmit="sendEmail(event)">
+      <input id="name" required placeholder="Your Name" class="p-3 rounded bg-slate-800/40" />
+      <input id="email" type="email" required placeholder="Email" class="p-3 rounded bg-slate-800/40" />
+      <textarea id="message" rows="5" placeholder="Your Message..." class="p-3 rounded bg-slate-800/40"></textarea>
+      <button type="submit" class="px-6 py-3 rounded-full gradient font-semibold text-white">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 py-6 text-center text-sm text-slate-400">
+    © <span id="year"></span> Zaffar’s IR Hub • Learning, Sharing & Inspiring Knowledge.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function sendEmail(e){
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:zaffar.ir@example.com?subject=Message from ${name}&body=${body}`;
+    }
+  </script>
+
+</body>
+</html>
